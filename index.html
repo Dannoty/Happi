@@ -162,15 +162,22 @@ figcaption{font-size:.85rem;line-height:1.5;padding-top:3px;min-height:1.5em}
 </main>
 
 <script>
+// ถ้าโค้ดมีจุดผิด จะมีข้อความบอกเลขบรรทัดที่ด้านล่างจอ
+addEventListener('error', e => {
+  if (e.message) document.body.insertAdjacentHTML('beforeend',
+    '<p style="position:fixed;left:8px;right:8px;bottom:8px;z-index:9;padding:10px;background:#fff;border:3px solid #cf2f55">โค้ดมีจุดผิดที่บรรทัด ' + e.lineno + '</p>');
+});
+</script>
+<script>
 /* ========== แก้ข้อความตรงนี้ได้เลย ========== */
 const CONFIG = {
-  name: "ฟ้าใส",                      // ชื่อเล่นแฟน
+  name: "เบบี๋",                       // ชื่อเล่นแฟน (ขึ้นบนหัวข้อ)
   from: "จากคนที่รักเธอที่สุด",          // ลงชื่อท้ายจดหมาย
   letter: [
     "สุขสันต์วันเกิดนะคะ 21ปีแล้ว โตขึ้นอีกปีแล้ว",
     "ขอบคุณที่อยู่ข้างกัน น่ารักกับเค้า และใจดีกับเค้าน้า",
-    "ปีนี้ขจนถึงปีหน้าและปีต่อๆไป ขอให้ได้ในสิ่งที่ขออย่างตั้งใจหรือหวังไว้นะคะ",
-    "และปีนี้ ขอให้ไม่เจ็บป่วย ไม่มีอะไรต้องกังวล ขอให้ใช้ชีวิตอย่างสนุกนาน",
+    "ปีนี้จนถึงปีหน้าและปีต่อๆไป ขอให้ได้ในสิ่งที่ขออย่างตั้งใจหรือหวังไว้นะคะ",
+    "และปีนี้ ขอให้ไม่เจ็บป่วย ไม่มีอะไรต้องกังวล ขอให้ใช้ชีวิตอย่างสนุกสนาน",
     "เค้าจะอยู่ตรงนี้ คอยเป็นกำลังใจให้ทุกวันเลย รักนะ"
   ],
   coupons: [
@@ -179,11 +186,10 @@ const CONFIG = {
     "ดูหนังด้วยกัน เธอเลือกเรื่อง",
     "หายงอนทันที 1 ครั้ง"
   ],
-  // รูปเล็ก 2 รูปในหน้าจดหมาย: อัปโหลดไฟล์ชื่อ photo1.jpg และ photo2.jpg
-  // ไว้ที่เดียวกับ index.html (แก้ข้อความใต้รูปได้ที่ caption)
+  // รูปเล็ก 2 รูปในหน้าจดหมาย: src ต้องตรงกับชื่อไฟล์รูปใน GitHub
   photos: [
-    { src: IMG_3531.jpeg , caption: "คนน่ารัก" },
-    { src: IMG_3532.jpeg, caption: "ของเค้าเอง" }
+    { src: "photo1.jpg", caption: "คนน่ารัก" },
+    { src: "photo2.jpg", caption: "ของเค้าเอง" }
   ]
 };
 /* ========================================== */
@@ -313,9 +319,10 @@ function show(id) {
 let opening = false;
 $('#gift').onclick = () => {
   if (opening) return; opening = true;
-  $('#gift').classList.add('open'); confetti(60);
-  $('#music').hidden = false; playSong();
+  $('#gift').classList.add('open');
   setTimeout(() => show('s-cake'), 900);
+  confetti(60);
+  $('#music').hidden = false; playSong();
 };
 $('#read').onclick = () => { show('s-letter'); confetti(90); };
 $('#again').onclick = () => {
