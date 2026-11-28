@@ -88,7 +88,7 @@ figcaption{font-size:.85rem;line-height:1.5;padding-top:3px;min-height:1.5em}
 <main>
   <section class="scene" id="s-gift">
     <div class="card">
-      <h1>มีของขวัญมาส่ง<br>ถึง <span class="name">ที่รัก</span></h1>
+      <h1>มีของขวัญมาส่ง<br>ถึง <span class="name">เบบี๋</span></h1>
     </div>
     <button id="gift" aria-label="แกะของขวัญ">
       <svg viewBox="0 0 240 230" aria-hidden="true">
@@ -148,7 +148,7 @@ figcaption{font-size:.85rem;line-height:1.5;padding-top:3px;min-height:1.5em}
 
   <section class="scene" id="s-letter" hidden>
     <div class="card">
-      <h2 tabindex="-1">สุขสันต์วันเกิดนะ<br><span class="name">ที่รัก</span></h2>
+      <h2 tabindex="-1">สุขสันต์วันเกิดนะคะ<br><span class="name">เบบี๋</span></h2>
     </div>
     <div class="photos" id="photos" hidden></div>
     <article class="card letter" id="letter"></article>
@@ -164,12 +164,13 @@ figcaption{font-size:.85rem;line-height:1.5;padding-top:3px;min-height:1.5em}
 <script>
 /* ========== แก้ข้อความตรงนี้ได้เลย ========== */
 const CONFIG = {
-  name: "ที่รัก",                      // ชื่อเล่นแฟน
+  name: "ฟ้าใส",                      // ชื่อเล่นแฟน
   from: "จากคนที่รักเธอที่สุด",          // ลงชื่อท้ายจดหมาย
   letter: [
-    "วันนี้เป็นวันพิเศษมากของเค้า เพราะเป็นวันที่คนน่ารักที่สุดของเค้าเกิดมา",
-    "ขอบคุณที่อยู่ข้างกัน ยิ้มให้กัน และใจดีกับเค้าเสมอเลยนะ",
-    "ปีนี้ขอให้เธอสุขภาพแข็งแรง หลับฝันดี มีแต่เรื่องให้ยิ้ม และสมหวังในทุกอย่างที่ตั้งใจ",
+    "สุขสันต์วันเกิดนะคะ 21ปีแล้ว โตขึ้นอีกปีแล้ว",
+    "ขอบคุณที่อยู่ข้างกัน น่ารักกับเค้า และใจดีกับเค้าน้า",
+    "ปีนี้ขจนถึงปีหน้าและปีต่อๆไป ขอให้ได้ในสิ่งที่ขออย่างตั้งใจหรือหวังไว้นะคะ",
+    "และปีนี้ ขอให้ไม่เจ็บป่วย ไม่มีอะไรต้องกังวล ขอให้ใช้ชีวิตอย่างสนุกนาน",
     "เค้าจะอยู่ตรงนี้ คอยเป็นกำลังใจให้ทุกวันเลย รักนะ"
   ],
   coupons: [
@@ -181,7 +182,7 @@ const CONFIG = {
   // รูปเล็ก 2 รูปในหน้าจดหมาย: อัปโหลดไฟล์ชื่อ photo1.jpg และ photo2.jpg
   // ไว้ที่เดียวกับ index.html (แก้ข้อความใต้รูปได้ที่ caption)
   photos: [
-    { src: "photo1.jpg", caption: "คนน่ารัก" },
+    { src: "photo1.jpg" , caption: "คนน่ารัก" },
     { src: "photo2.jpg", caption: "ของเค้าเอง" }
   ]
 };
